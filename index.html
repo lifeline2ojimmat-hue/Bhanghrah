@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Haveli of Bhangarh (अमावस की रात)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- TITLE SCREEN -->
+  <div id="title-screen" class="overlay-screen">
+    <div class="title-box">
+      <div class="subtitle-hindi">अमावस की रात • AMAVAS KI RAAT</div>
+      <h1>THE HAVELI OF BHANGARH</h1>
+      <p class="lore-intro">
+        "Aarav beta, Amavas ki raat ko us Haveli ki dehleez kabhi paar mat karna..."<br/>
+        Survive Chandrika's haunting, collect all <strong>4 Sacred Puja Samagri</strong> (Lal Sindoor, Peetal ka Diya, Gangajal Kalash, Prachin Bhojpatra), and perform the banishing ritual in strict order at the Main Hall threshold before midnight.
+      </p>
+      <div class="controls-guide">
+        <span><strong>Desktop:</strong> WASD / Arrows = Move • Mouse = Look • Shift = Sprint • C = Crouch • E = Interact • F = Torch/Diya • R = Relight Diya • J = Diary</span>
+        <span><strong>Mobile:</strong> Left Pad = Move • Drag Screen = Look • Action Buttons on Right</span>
+      </div>
+      <button id="start-btn" class="blood-btn">ENTER THE HAVELI (प्रवेश करें)</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="top-bar">
+      <div class="hud-panel">
+        <div class="hud-label">LIGHT SOURCE: <span id="light-mode-text">VINTAGE TORCH</span></div>
+        <div class="meter-bg"><div id="light-meter-fill"></div></div>
+        <div class="hud-sub">Matchsticks (Machis): <span id="match-count">3</span> | Key (Chabi): <span id="key-status">NO</span></div>
+      </div>
+
+      <div class="hud-panel samagri-panel">
+        <div class="hud-label">4 SACRED PUJA SAMAGRI</div>
+        <div class="samagri-grid">
+          <div id="slot-sindoor" class="samagri-slot">1. Lal Sindoor</div>
+          <div id="slot-diya" class="samagri-slot">2. Peetal Diya</div>
+          <div id="slot-gangajal" class="samagri-slot">3. Gangajal</div>
+          <div id="slot-scroll" class="samagri-slot">4. Bhojpatra</div>
+        </div>
+      </div>
+
+      <div class="hud-panel">
+        <div class="hud-label">LOCATION: <span id="room-name">MAIN GATE (प्रवेश द्वार)</span></div>
+        <div class="hud-sub" id="danger-status">Ghungroo Proximity: Quiet</div>
+        <button id="diary-btn" class="mini-btn">[J] Pandit's Diary</button>
+      </div>
+    </div>
+
+    <div id="crosshair">+</div>
+    <div id="interact-prompt" class="hidden">[E] Interact</div>
+    <div id="subtitle-banner" class="hidden"></div>
+    <div id="chakra-badge" class="hidden">SURAKSHA CHAKRA ACTIVE (15s)</div>
+    <div id="jumpscare-flash" class="hidden"></div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="mobile-controls">
+      <div id="move-pad">
+        <button data-dir="up">▲</button>
+        <div class="pad-row">
+          <button data-dir="left">◀</button>
+          <button data-dir="down">▼</button>
+          <button data-dir="right">▶</button>
+        </div>
+      </div>
+      <div id="action-pad">
+        <button id="mob-interact">[E] USE</button>
+        <button id="mob-light">[F] LIGHT</button>
+        <button id="mob-match">[R] MATCH</button>
+        <button id="mob-crouch">[C] CROUCH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANDIT RAGHUNATH'S DIARY MODAL -->
+  <div id="diary-modal" class="overlay-screen hidden">
+    <div class="parchment-box">
+      <h2>पंडित रघुनाथ की डायरी (Pandit's Torn Diary)</h2>
+      <p>
+        "Amavasya ki kaali raat mein Thakur Vikram Singh ne nirdosh nartaki <strong>Chandrika</strong> ki bali di. Uski aatma ab ghungroo ki jhankaar ke saath is Haveli mein bhatakti hai."
+      </p>
+      <p><strong>Mukhya Dwar par Shraap Todne ki Vidhi (Exact 4-Step Order):</strong></p>
+      <ol>
+        <li><strong>Lal Sindoor:</strong> Pehle dehleez par <em>Suraksha Chakra</em> banao (15 second tak Chandrika andar nahi aa sakegi).</li>
+        <li><strong>Peetal ka Diya:</strong> Chakra ke beech jalta hua Diya rakho.</li>
+        <li><strong>Gangajal Kalash:</strong> Pavitra jal chhidak kar dehleez shuddh karo.</li>
+        <li><strong>Prachin Bhojpatra:</strong> Ant mein Sanskrit Banishing Mantra ka path karo!</li>
+      </ol>
+      <button id="close-diary-btn" class="blood-btn">CLOSE DIARY [ESC]</button>
+    </div>
+  </div>
+
+  <!-- END / GAME OVER SCREEN -->
+  <div id="end-screen" class="overlay-screen hidden">
+    <div class="title-box">
+      <h1 id="end-title">YOU WERE CAUGHT BY CHANDRIKA</h1>
+      <p id="end-desc">The ghungroo bells echoed in the dark before everything went cold...</p>
+      <button id="retry-btn" class="blood-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
